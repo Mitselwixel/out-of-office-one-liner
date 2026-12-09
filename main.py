@@ -1,18 +1,19 @@
 import os
+from pathlib import Path
 
 LINE = (
-    "Thanks for writing — I'm away until Monday, giving my inbox a proper "
-    "rest too, and I'll reply when I return; if it's urgent, please text me."
+    "Thanks for writing — I'm out of office until Monday, and my inbox has "
+    "happily followed suit; I'll reply when I return, but please text me "
+    "if it's urgent."
 )
 
 
 def main():
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    output_path = os.path.join(output_dir, "entry.txt")
-    with open(output_path, "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
-    os.chmod(output_path, 0o644)
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_path = output_dir / "entry.txt"
+    output_path.write_text(LINE + "\n", encoding="utf-8")
+    output_path.chmod(0o644)
 
 
 if __name__ == "__main__":
